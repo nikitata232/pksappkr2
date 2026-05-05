@@ -1,0 +1,193 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="NetworkAnalyzer.MainWindow"
+        Title="Анализатор сетевых подключений"
+        Width="980" Height="700"
+        MinWidth="780" MinHeight="540">
+
+    <Grid RowDefinitions="Auto,*" Margin="12">
+
+        <TextBlock Grid.Row="0"
+                   Text="Анализатор сетевых подключений"
+                   FontSize="20" FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,4,0,10"/>
+
+        <TabControl Grid.Row="1">
+
+            <!-- ===== TAB 1: NETWORK INTERFACES ===== -->
+            <TabItem Header="Сетевые интерфейсы">
+                <Grid ColumnDefinitions="240,*" Margin="8">
+
+                    <!-- Left: interface list -->
+                    <Grid Grid.Column="0" RowDefinitions="*,Auto" Margin="0,0,8,0">
+                        <ListBox Grid.Row="0"
+                                 x:Name="InterfaceListBox"
+                                 SelectionChanged="InterfaceListBox_SelectionChanged"/>
+                        <Button Grid.Row="1"
+                                Content="Обновить список"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,8,0,0"
+                                Click="RefreshButton_Click"/>
+                    </Grid>
+
+                    <!-- Right: interface details -->
+                    <Border Grid.Column="1"
+                            BorderBrush="#BBBBBB" BorderThickness="1"
+                            CornerRadius="6" Padding="16">
+                        <ScrollViewer>
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Информация об интерфейсе"
+                                           FontWeight="Bold" FontSize="14"
+                                           Margin="0,0,0,6"/>
+
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock FontWeight="SemiBold">Название:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbIfName" TextWrapping="Wrap"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock FontWeight="SemiBold">Описание:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbIfDesc" TextWrapping="Wrap"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock FontWeight="SemiBold">IP-адрес:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbIfIp"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock FontWeight="SemiBold">Маска подсети:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbIfSubnet"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock FontWeight="SemiBold">MAC-адрес:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbIfMac"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock FontWeight="SemiBold">Состояние:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbIfStatus"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock FontWeight="SemiBold">Скорость:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbIfSpeed"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="150,*">
+                                    <TextBlock FontWeight="SemiBold">Тип интерфейса:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbIfType"/>
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ===== TAB 2: URL ANALYZER ===== -->
+            <TabItem Header="Анализ URL">
+                <StackPanel Margin="8" Spacing="8">
+
+                    <!-- URL Input -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBox Grid.Column="0"
+                                 x:Name="UrlTextBox"
+                                 Margin="0,0,8,0"
+                                 Watermark="Введите URL — например: https://example.com:8080/path?q=value#section"
+                                 KeyDown="UrlTextBox_KeyDown"/>
+                        <Button Grid.Column="1"
+                                Content="Анализировать"
+                                Click="AnalyzeButton_Click"/>
+                    </Grid>
+
+                    <!-- URL Components -->
+                    <Border BorderBrush="#BBBBBB" BorderThickness="1"
+                            CornerRadius="6" Padding="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Компоненты URL"
+                                       FontWeight="Bold" Margin="0,0,0,4"/>
+                            <Grid ColumnDefinitions="150,*">
+                                <TextBlock FontWeight="SemiBold">Схема (протокол):</TextBlock>
+                                <TextBlock Grid.Column="1" x:Name="TbScheme"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="150,*">
+                                <TextBlock FontWeight="SemiBold">Хост:</TextBlock>
+                                <TextBlock Grid.Column="1" x:Name="TbHost"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="150,*">
+                                <TextBlock FontWeight="SemiBold">Порт:</TextBlock>
+                                <TextBlock Grid.Column="1" x:Name="TbPort"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="150,*">
+                                <TextBlock FontWeight="SemiBold">Путь:</TextBlock>
+                                <TextBlock Grid.Column="1" x:Name="TbPath"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="150,*">
+                                <TextBlock FontWeight="SemiBold">Параметры запроса:</TextBlock>
+                                <TextBlock Grid.Column="1" x:Name="TbQuery" TextWrapping="Wrap"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="150,*">
+                                <TextBlock FontWeight="SemiBold">Фрагмент:</TextBlock>
+                                <TextBlock Grid.Column="1" x:Name="TbFragment"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Bottom: Checks + History -->
+                    <Grid ColumnDefinitions="*,230" Height="220">
+
+                        <!-- Host Check Panel -->
+                        <Border Grid.Column="0"
+                                BorderBrush="#BBBBBB" BorderThickness="1"
+                                CornerRadius="6" Padding="12"
+                                Margin="0,0,8,0">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Проверка хоста" FontWeight="Bold"/>
+
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button x:Name="PingButton"
+                                            Content="Ping"
+                                            Click="PingButton_Click"/>
+                                    <Button x:Name="DnsButton"
+                                            Content="DNS"
+                                            Click="DnsButton_Click"/>
+                                    <Button x:Name="AddrTypeButton"
+                                            Content="Тип адреса"
+                                            Click="AddressTypeButton_Click"/>
+                                </StackPanel>
+
+                                <Grid ColumnDefinitions="100,*">
+                                    <TextBlock FontWeight="SemiBold">Ping:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbPingResult" TextWrapping="Wrap"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="100,*">
+                                    <TextBlock FontWeight="SemiBold">DNS:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbDnsResult" TextWrapping="Wrap"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="100,*">
+                                    <TextBlock FontWeight="SemiBold">Тип адреса:</TextBlock>
+                                    <TextBlock Grid.Column="1" x:Name="TbAddrTypeResult" TextWrapping="Wrap"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- History Panel -->
+                        <Border Grid.Column="1"
+                                BorderBrush="#BBBBBB" BorderThickness="1"
+                                CornerRadius="6" Padding="12">
+                            <Grid RowDefinitions="Auto,*,Auto">
+                                <TextBlock Grid.Row="0" Text="История URL"
+                                           FontWeight="Bold" Margin="0,0,0,6"/>
+                                <ListBox Grid.Row="1"
+                                         x:Name="HistoryListBox"
+                                         SelectionChanged="HistoryListBox_SelectionChanged"/>
+                                <Button Grid.Row="2"
+                                        Content="Очистить историю"
+                                        HorizontalAlignment="Stretch"
+                                        Margin="0,8,0,0"
+                                        Click="ClearHistoryButton_Click"/>
+                            </Grid>
+                        </Border>
+
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
